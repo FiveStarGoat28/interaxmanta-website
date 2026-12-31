@@ -16,10 +16,13 @@
     .back-btn:hover { background:rgba(34,211,238,.22); border-color:var(--cyan); }
     .meta { color:var(--muted); font-size:0.9rem; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); }
     h2 { font-size:1.25rem; margin:28px 0 10px; color:var(--cyan); }
+    h2.manta-title { text-align:center; letter-spacing:.08em; margin-top:34px; }
     p { color:var(--muted); font-size:0.95rem; margin-bottom:12px; }
     ul { margin:0 0 14px 20px; color:var(--muted); font-size:0.95rem; }
     li { margin-bottom:6px; }
-    .manta-grid { display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
+    .manta-center { display:flex; justify-content:center; margin-top:14px; }
+    .manta-center .manta-card { width:100%; max-width:440px; }
+    .manta-grid { display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px; }
     @media (min-width:680px) { .manta-grid { grid-template-columns:repeat(2,1fr); } }
     .manta-card { background:#060a12; border:1px solid var(--border); border-radius:12px; padding:16px; }
     .manta-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
@@ -34,7 +37,7 @@
   <main class="wrap">
     <div class="top">
       <h1>Het verhaal — Interax Manta</h1>
-      <a href="index.html" class="back-btn">← Terug naar home</a>
+      <a href="/" class="back-btn">← Terug naar home</a>
     </div>
     <p class="meta">Interax Manta · Multi-Chain Forensic Scanner<br>Valuttaci · KvK 42268838 · SBI 62100</p>
 
@@ -52,13 +55,15 @@
       <li><strong>Kernfunctionaliteit:</strong> het is een acroniem voor <em>Mobile Automated Network Transaction Assistant</em>.</li>
     </ul>
 
-    <h2>M.A.N.T.A.</h2>
-    <div class="manta-grid">
+    <h2 class="manta-title">M.A.N.T.A.</h2>
+    <div class="manta-center">
       <div class="manta-card">
         <div class="manta-head"><span class="manta-key">M</span><strong>Mobile</strong></div>
         <p><strong>Particulier:</strong> Altijd bij de hand op je eigen telefoon.</p>
         <p><strong>Instituten:</strong> Mobile-first forensisch bewijsmateriaal.</p>
       </div>
+    </div>
+    <div class="manta-grid">
       <div class="manta-card">
         <div class="manta-head"><span class="manta-key">A</span><strong>Automated</strong></div>
         <p><strong>Particulier:</strong> Je hoeft niets te begrijpen; de app doet het werk.</p>
@@ -83,7 +88,7 @@
 
     <div class="footer">
       <span>© 2026–2027 Valuttaci · Interax Manta · KvK 42268838 · SBI 62100</span>
-      <a href="index.html">Terug naar interaxmanta.com</a>
+      <a href="/">Terug naar interaxmanta.com</a>
     </div>
   </main>
 </body>
