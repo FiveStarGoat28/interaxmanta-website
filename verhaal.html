@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Het verhaal — Interax Manta</title>
+  <meta name="description" content="De diepzee, het verhaal van de oprichter en de betekenis van M.A.N.T.A.">
+  <style>
+    :root { --bg:#060a12; --card:#0c1322; --border:#1e293b; --text:#f8fafc; --muted:#b8c4d4; --cyan:#22d3ee; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:32px 16px; }
+    .wrap { max-width:860px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+    h1 { font-size:1.9rem; color:var(--cyan); }
+    .back-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:10px; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); color:var(--text); font-size:0.88rem; font-weight:600; text-decoration:none; }
+    .back-btn:hover { background:rgba(34,211,238,.22); border-color:var(--cyan); }
+    .meta { color:var(--muted); font-size:0.9rem; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+    h2 { font-size:1.25rem; margin:28px 0 10px; color:var(--cyan); }
+    p { color:var(--muted); font-size:0.95rem; margin-bottom:12px; }
+    ul { margin:0 0 14px 20px; color:var(--muted); font-size:0.95rem; }
+    li { margin-bottom:6px; }
+    .manta-grid { display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px; }
+    @media (min-width:680px) { .manta-grid { grid-template-columns:repeat(2,1fr); } }
+    .manta-card { background:#060a12; border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .manta-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+    .manta-key { width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); color:var(--cyan); font-weight:700; }
+    .manta-card strong { color:var(--text); font-size:0.95rem; }
+    .manta-card p { font-size:0.88rem; margin-bottom:6px; }
+    a { color:var(--cyan); text-decoration:underline; }
+    .footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:0.85rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <h1>Het verhaal — Interax Manta</h1>
+      <a href="index.html" class="back-btn">← Terug naar home</a>
+    </div>
+    <p class="meta">Interax Manta · Multi-Chain Forensic Scanner<br>Valuttaci · KvK 42268838 · SBI 62100</p>
+
+    <h2>De diepzee</h2>
+    <p>Een blockchain is als een oceaan — of het nu Bitcoin, Sui, een EVM-keten, Solana of Tron is: een fascinerende wereld vol mogelijkheden en snelheid. Maar net als de echte oceaan kent de blockchain ook donkere plekken. Wie slachtoffer wordt van phishing, een frauduleus platform of een kwaadaardige smart contract-goedkeuring, bevindt zich plotseling in onbekend water.</p>
+    <p>Traditionele explorers tonen slechts abstracte hashes en ruwe data. Geïnspireerd door de reuzenmanta die met rust en precisie door de diepzee navigeert, zet Interax Manta onbegrijpelijke on-chain data binnen seconden om in een helder, gestructureerd en verifieerbaar incidentdossier.</p>
+    <p>Geld mag hierbij nooit een drempel zijn. Via de advertentieroute kan elke gedupeerde binnen één minuut een analyse starten — zonder betaalmuur en zonder verplichte accounts.</p>
+
+    <h2>Het verhaal van de oprichter</h2>
+    <p>Op 12 januari 2026 werd ik zelf slachtoffer van een wallet drain. Te midden van gebrekkige communicatie, bots en een gecompromitteerde Discord-server zag ik mijn geld verdwijnen met één klik. Mijn aangifte leidde tot een politieonderzoek dat op 27 januari 2026 werd gesloten.</p>
+    <p>Die ervaring werd mijn katalysator. Met AI-gedreven ontwikkeling (vibe coding) bouwde ik precies het gereedschap waarvan ik wilde dat het had bestaan: particuliere beleggers direct forensische helderheid geven.</p>
+    <p>De naam <strong>Manta</strong> koos ik om twee redenen:</p>
+    <ul>
+      <li><strong>Aansluiting bij het ecosysteem:</strong> gebouwd voor het Sui-ecosysteem (Sui betekent 'water' in het Japans).</li>
+      <li><strong>Kernfunctionaliteit:</strong> het is een acroniem voor <em>Mobile Automated Network Transaction Assistant</em>.</li>
+    </ul>
+
+    <h2>M.A.N.T.A.</h2>
+    <div class="manta-grid">
+      <div class="manta-card">
+        <div class="manta-head"><span class="manta-key">M</span><strong>Mobile</strong></div>
+        <p><strong>Particulier:</strong> Altijd bij de hand op je eigen telefoon.</p>
+        <p><strong>Instituten:</strong> Mobile-first forensisch bewijsmateriaal.</p>
+      </div>
+      <div class="manta-card">
+        <div class="manta-head"><span class="manta-key">A</span><strong>Automated</strong></div>
+        <p><strong>Particulier:</strong> Je hoeft niets te begrijpen; de app doet het werk.</p>
+        <p><strong>Instituten:</strong> Direct resultaat binnen seconden.</p>
+      </div>
+      <div class="manta-card">
+        <div class="manta-head"><span class="manta-key">N</span><strong>Network</strong></div>
+        <p><strong>Particulier:</strong> Kijkt mee op Bitcoin, Sui, EVM-ketens, Solana en Tron.</p>
+        <p><strong>Instituten:</strong> Analyseert officiële on-chain netwerkdata.</p>
+      </div>
+      <div class="manta-card">
+        <div class="manta-head"><span class="manta-key">T</span><strong>Transaction</strong></div>
+        <p><strong>Particulier:</strong> Voer je transactiecode in en de geldstroom wordt zichtbaar.</p>
+        <p><strong>Instituten:</strong> Onderzoekt specifieke hashes en adressen.</p>
+      </div>
+      <div class="manta-card">
+        <div class="manta-head"><span class="manta-key">A</span><strong>Assistant</strong></div>
+        <p><strong>Particulier:</strong> Een gids die je helpt en vertelt waar je moet melden.</p>
+        <p><strong>Instituten:</strong> Objectief instrument dat een bruikbaar dossier levert.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>© 2026–2027 Valuttaci · Interax Manta · KvK 42268838 · SBI 62100</span>
+      <a href="index.html">Terug naar interaxmanta.com</a>
+    </div>
+  </main>
+</body>
+</html>
