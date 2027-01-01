@@ -20,36 +20,23 @@
     :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
 
     header { border-bottom:1px solid var(--border); padding:10px 0; background:rgba(6,10,18,.96); backdrop-filter:blur(12px); position:sticky; top:0; z-index:50; }
-    .nav { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:nowrap; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:nowrap; position:relative; }
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1rem; letter-spacing:.09em; overflow:hidden; flex-shrink:0; white-space:nowrap; }
     .brand img { width:42px; height:25px; border-radius:6px; object-fit:cover; border:1px solid rgba(34,211,238,.45); display:block; }
 
-    .nav-links {
-      display:flex;
-      gap:4px;
-      flex-wrap:nowrap;
-      overflow-x:auto;
-      -webkit-overflow-scrolling:touch;
-      scrollbar-width:none;
-      flex:1 1 auto;
-      min-width:0;
-      width:auto;
-      padding:2px 18px 2px 2px;
-      align-items:center;
-      font-size:.8rem;
-      color:var(--muted);
-      -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent 100%);
-      mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent 100%);
-    }
-    .nav-links::-webkit-scrollbar { display:none; }
-    .nav-links a { padding:6px 8px; border-radius:8px; white-space:nowrap; flex-shrink:0; }
+    .menu-toggle { display:inline-flex; align-items:center; justify-content:center; width:38px; height:34px; border-radius:9px; background:var(--card); border:1px solid var(--border); color:var(--text); font-size:1.1rem; cursor:pointer; flex-shrink:0; touch-action:manipulation; }
+    .nav-links { display:none; flex-direction:column; gap:6px; position:absolute; top:calc(100% + 10px); left:0; right:0; background:#070d18; border:1px solid var(--border); border-radius:14px; padding:12px; z-index:60; }
+    .nav-links.open { display:flex; }
+    .nav-links a { padding:10px 12px; border-radius:8px; font-size:.9rem; font-weight:600; color:var(--muted); white-space:nowrap; }
     .nav-links a:hover { color:var(--cyan); background:rgba(255,255,255,.04); }
     .nav-links a[aria-current="page"] { color:var(--cyan); background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); }
     @media (min-width:1100px) {
-      .nav-links { overflow:visible; padding:0; gap:3px; font-size:.82rem; -webkit-mask-image:none; mask-image:none; }
+      .menu-toggle { display:none; }
+      .nav-links { display:flex; flex-direction:row; align-items:center; gap:3px; position:static; background:transparent; border:none; padding:0; overflow:visible; width:auto; flex:1 1 auto; min-width:0; font-size:.82rem; }
+      .nav-links a { padding:6px 8px; flex-shrink:0; }
     }
 
-    .nav-right { display:flex; align-items:center; gap:6px; flex-wrap:nowrap; flex-shrink:0; position:relative; z-index:55; }
+    .nav-right { display:flex; align-items:center; gap:6px; flex-wrap:nowrap; flex-shrink:0; min-width:0; position:relative; z-index:55; }
     .nav-cta { display:flex; gap:6px; flex-wrap:nowrap; flex-shrink:0; }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; cursor:pointer; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
@@ -81,7 +68,6 @@
 
     @media (max-width:760px) {
       .nav { flex-wrap:wrap; gap:8px; }
-      .nav-links { width:100%; flex:none; padding-bottom:4px; }
       .nav-right { width:100%; justify-content:space-between; flex-wrap:wrap; gap:6px; }
       .lang-btn { padding:4px 5px; font-size:10px; }
       .btn-mini { padding:5px 7px; font-size:.7rem; }
@@ -137,7 +123,7 @@
   <header>
     <div class="wrap nav">
       <a href="#top" class="brand" translate="no"><img src="image_6501bed1.jpg" alt="Interax Manta banner">INTERAX MANTA</a>
-      <nav class="nav-links" aria-label="Hoofdnavigatie">
+      <nav id="nav-links" class="nav-links" aria-label="Hoofdnavigatie">
         <a href="#scanner" data-i18n="nav_scanner">Scanner</a>
         <a href="#functies" data-i18n="nav_features">Functies</a>
         <a href="verhaal.html" data-i18n="nav_story">Het verhaal</a>
@@ -150,7 +136,7 @@
           <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p btn-mini" data-i18n="cta_webapp">Open Web App</a>
           <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s btn-mini" translate="no">Google Play</a>
         </div>
-        <div class="lang-controls">
+        <div class="lang-controls" translate="no">
           <div class="lang-switcher" role="group" aria-label="Taalkeuze" translate="no">
             <button type="button" class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')"><svg class="flag-icon" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/></svg><span>NL</span></button>
             <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')"><svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V30 M0,15 H60" stroke="#FFF" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></button>
@@ -169,6 +155,7 @@
           </div>
           <div id="google_translate_element" class="gt-native-host" aria-hidden="true" translate="no"></div>
         </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu openen">☰</button>
       </div>
     </div>
   </header>
@@ -277,6 +264,16 @@
     });
 
     document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("menu-toggle");
+      const navLinks = document.getElementById("nav-links");
+      if (toggle && navLinks) {
+        toggle.addEventListener("click", () => {
+          const open = navLinks.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.textContent = open ? "✕" : "☰";
+        });
+      }
+
       const trigger = document.getElementById("gt-trigger");
       const menu = document.getElementById("gt-menu");
       if (!trigger || !menu) return;
