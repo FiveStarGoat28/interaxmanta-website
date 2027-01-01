@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forensiek — Interax Manta &amp; Valuttaci</title>
+  <meta name="description" content="Forensische oefencasus, verdiepingsvragen voor studenten en compliance-teams en feedbackronde bij Interax Manta.">
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#060a12; --card:#0c1322; --border:#1e293b; --text:#f8fafc; --muted:#b8c4d4; --cyan:#22d3ee; --purple:#a855f7; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; overflow-x:clip; }
+    body { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; overflow-x:clip; width:100%; min-height:100vh; display:flex; flex-direction:column; }
+    main { flex:1; }
+    a { color:inherit; text-decoration:none; }
+    img, svg { max-width:100%; height:auto; }
+    .wrap { max-width:1080px; width:100%; margin:0 auto; padding:0 24px; }
+    header .wrap { max-width:1380px; }
+    :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
+    .skip-link { position:absolute; left:-9999px; top:0; background:var(--cyan); color:#040914; font-weight:800; padding:12px 18px; z-index:1000; }
+    .skip-link:focus { left:12px; top:12px; }
+
+    header { border-bottom:1px solid var(--border); padding:12px 0; background:rgba(6,10,18,.96); backdrop-filter:blur(12px); position:sticky; top:0; z-index:50; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:nowrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1rem; letter-spacing:.09em; flex-shrink:0; }
+    .brand img { width:32px; height:32px; border-radius:8px; object-fit:cover; border:1px solid rgba(34,211,238,.4); }
+    .nav-links { display:flex; gap:4px; flex-wrap:nowrap; align-items:center; }
+    .nav-links a { padding:6px 10px; border-radius:8px; font-size:.82rem; font-weight:600; color:var(--muted); white-space:nowrap; }
+    .nav-links a:hover { color:var(--text); background:rgba(255,255,255,.05); }
+    .nav-links a[aria-current="page"] { color:var(--cyan); background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); }
+    .nav-cta { display:inline-flex; gap:6px; flex-wrap:nowrap; flex-shrink:0; }
+    .btn-mini { padding:7px 11px; border-radius:8px; font-size:.76rem; font-weight:700; display:inline-flex; align-items:center; white-space:nowrap; }
+    .btn-mini-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
+    .btn-mini-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
+    @media (max-width:1080px) {
+      .nav { flex-wrap:wrap; }
+      .nav-links { flex-wrap:wrap; }
+    }
+
+    .page-head { padding:40px 0 22px; }
+    .tag { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--cyan); font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    h1 { font-size:clamp(2rem,4.5vw,2.7rem); font-weight:800; line-height:1.15; margin:6px 0 10px; }
+    h2 { font-size:1.25rem; font-weight:700; }
+    h3 { font-size:1rem; font-weight:700; color:var(--text); margin-bottom:6px; }
+    .lead { color:var(--muted); max-width:760px; font-size:1.02rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; display:flex; flex-direction:column; gap:14px; }
+    .grid-2 { display:grid; grid-template-columns:1fr; gap:18px; }
+    @media (min-width:820px) { .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .case-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media (min-width:720px) { .case-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .case-item { background:#050911; border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; min-width:0; }
+    .case-item span { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .case-item a { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--cyan); overflow-wrap:anywhere; }
+    .case-item a:hover { text-decoration:underline; }
+    ol, ul { padding-left:20px; display:flex; flex-direction:column; gap:8px; color:var(--muted); font-size:.93rem; }
+    code { font-family:'JetBrains Mono',monospace; color:var(--cyan); font-size:.86em; }
+    .note-box { background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.32); border-radius:12px; padding:14px 16px; color:#e2e8f0; font-size:.9rem; }
+    .cta-strip { background:linear-gradient(90deg,rgba(34,211,238,.1),rgba(168,85,247,.12)); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; margin:8px 0 36px; }
+    @media (min-width:720px) { .cta-strip { flex-direction:row; align-items:center; justify-content:space-between; } }
+    .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
+    .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
+    .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
+
+    footer { border-top:1px solid var(--border); padding:28px 0 22px; color:var(--muted); font-size:.84rem; background:#04070d; margin-top:24px; }
+    .risk-banner { margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(245,158,11,.08); border:1px solid rgba(245,158,11,.35); color:#e2e8f0; font-size:.82rem; }
+    .copy { margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Direct naar inhoud</a>
+
+  <header>
+    <div class="wrap nav">
+      <a href="index.html" class="brand" translate="no"><img src="logo.jpg" alt="Interax Manta logo">INTERAX MANTA</a>
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="index.html#scanner">Scanner</a>
+        <a href="index.html#functies">Functies</a>
+        <a href="index.html#verhaal">Het verhaal</a>
+        <a href="forensiek.html" aria-current="page">Forensiek</a>
+        <a href="index.html#privacy">Privacy &amp; Voorwaarden</a>
+        <a href="index.html#pakketten">Pakketten</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn-mini btn-mini-p">Open Web App</a>
+        <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn-mini btn-mini-s" translate="no">Google Play</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <section class="page-head">
+      <span class="tag">INTERAX MANTA · FORENSISCHE OEFENCASUS</span>
+      <h1>Forensiek &amp; ketenreconstructie</h1>
+      <p class="lead">Afgesloten, geanonimiseerde eigen praktijkcasus voor compliance-reviews, docenten en studenten. Alle adressen en transacties openen bij de verkenner van hun eigen netwerk (<a href="https://bscscan.com" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">bscscan.com</a>).</p>
+    </section>
+
+    <section class="card" id="oefencasus">
+      <span class="tag">HISTORISCH VOORBEELD · BNB SMART CHAIN</span>
+      <h2>Leeggehaalde wallet (afgesloten voorbeeld)</h2>
+      <p style="color:var(--muted)">Een wallet is leeggehaald via twee adressen en twee transacties. Er is geen koppeling met een persoonlijk account of een lopend onderzoek. Gebruik deze casus om feiten vast te leggen, geldstromen te volgen en een dossier voor aangifte-hulp voor te bereiden.</p>
+
+      <div class="case-grid" aria-label="Casus adressen en transacties">
+        <div class="case-item">
+          <span>Voorbeeld-wallet (slachtoffer)</span>
+          <a href="https://bscscan.com/address/0x1401cfb3F0DebAB556470313d038c9B389dB3735" target="_blank" rel="noopener">0x1401cfb3F0DebAB556470313d038c9B389dB3735</a>
+        </div>
+        <div class="case-item">
+          <span>Aanvallersadres 1</span>
+          <a href="https://bscscan.com/address/0xA15D993fffbf8e010443B80C7f222D0dF99fF8f0" target="_blank" rel="noopener">0xA15D993fffbf8e010443B80C7f222D0dF99fF8f0</a>
+        </div>
+        <div class="case-item">
+          <span>Aanvallersadres 2</span>
+          <a href="https://bscscan.com/address/0x95B6B59cA57825eB85fF8C37242ACD3FfFBA5b60" target="_blank" rel="noopener">0x95B6B59cA57825eB85fF8C37242ACD3FfFBA5b60</a>
+        </div>
+        <div class="case-item">
+          <span>Transactie 1</span>
+          <a href="https://bscscan.com/tx/0x669fb3a1bb16599fcc9e0ac2576c2d41800b0f32761e06f68fa51189bf1338b8" target="_blank" rel="noopener">0x669fb3a1bb16599fcc9e0ac2576c2d41800b0f32761e06f68fa51189bf1338b8</a>
+        </div>
+        <div class="case-item">
+          <span>Transactie 2</span>
+          <a href="https://bscscan.com/tx/0xee53de775d4a6e567e2fba7e14a29e17ba2135d030f7fd18f97b7d04ae737dd7" target="_blank" rel="noopener">0xee53de775d4a6e567e2fba7e14a29e17ba2135d030f7fd18f97b7d04ae737dd7</a>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:6px;">
+        <div>
+          <h3>Grondige compliance-checks</h3>
+          <ol>
+            <li><strong>Approvals &amp; permits:</strong> Controleer op eerdere <code>Approval</code>-, <code>Permit</code>- of <code>setApprovalForAll</code>-acties vóór Transactie 1.</li>
+            <li><strong>Logs &amp; routing:</strong> Onderscheid directe transfers van multicalls, swap-routers of drainers.</li>
+            <li><strong>Gasfunding &amp; clustering:</strong> Controleer de eerste BNB-funding van beide aanvallersadressen en eventuele tijdvensters.</li>
+            <li><strong>Vervolg-hops &amp; SHA-256:</strong> Leg vervolgbewegingen, bloknummers, UTC-tijden en dossier-hashes vast.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Wat een slachtoffer zelf doet</h3>
+          <ul>
+            <li>Gebruik de gecompromitteerde wallet niet meer en trek openstaande approvals in waar relevant.</li>
+            <li>Wijzig wachtwoorden van gekoppelde accounts en activeer tweestapsverificatie.</li>
+            <li>Bewaar communicatie, schermafbeeldingen, e-mails en UTC-tijden rond het voorval.</li>
+            <li>Zet de adressen van de aanvaller onder bewaking en gebruik het feitelijke dossier bij aangifte.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>Verbeterpunten van leerlingen &amp; docenten:</strong> Feedback over deze casus of Interax Manta is welkom via <a href="mailto:support@interaxmanta.com" style="color:var(--cyan);text-decoration:underline">support@interaxmanta.com</a> of op <a href="https://valuttaci.com/compliance-studenten.html#oefencasus" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">valuttaci.com (Compliance / Studenten)</a>.
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h2>Verder met de volledige compliance-module?</h2>
+        <p style="color:var(--muted)">Bekijk de koppelcodes, ad-tokens en uitgebreide checklist op Valuttaci.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="https://valuttaci.com/compliance-studenten.html" target="_blank" rel="noopener" class="btn btn-p">Open Compliance / Studenten</a>
+        <a href="index.html" class="btn btn-s">Terug naar Interax Manta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing:</strong> Interax Manta en Valuttaci bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata — geen financieel advies, beleggingsadvies of vergunningplichtige cryptodienst.</div>
+      <div class="copy">
+        <span>© 2026–2027 Valuttaci · KvK 42268838. Alle rechten voorbehouden.</span>
+        <span>Interax Manta · Multi-Chain Forensics</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
