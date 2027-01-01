@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Forensiek — Interax Manta &amp; Valuttaci</title>
-  <meta name="description" content="Forensische oefencasus, verdiepingsvragen voor studenten en compliance-teams en feedbackronde bij Interax Manta.">
+  <meta name="description" content="Forensische oefencasus, Academy-uitleg, woordenlijst, verdiepingsvragen voor studenten en compliance-teams en feedbackronde bij Interax Manta.">
   <link rel="icon" type="image/jpeg" href="image_6501bed1.jpg">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -53,6 +53,20 @@
     .case-item span { font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
     .case-item a { font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--cyan); overflow-wrap:anywhere; }
     .case-item a:hover { text-decoration:underline; }
+
+    .steps-list { display:flex; flex-direction:column; gap:10px; }
+    .step-row { display:flex; gap:14px; align-items:flex-start; background:#050911; border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .step-num { width:28px; height:28px; border-radius:50%; background:rgba(34,211,238,.14); border:1px solid rgba(34,211,238,.4); color:var(--cyan); font-family:'JetBrains Mono',monospace; font-size:.82rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+    .step-row p { color:var(--muted); font-size:.92rem; margin:2px 0 0; }
+
+    .glossary-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:#050911; }
+    .glossary-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:520px; }
+    .glossary-table th, .glossary-table td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+    .glossary-table tr:last-child td { border-bottom:none; }
+    .glossary-table th { font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--cyan); text-transform:uppercase; letter-spacing:.05em; background:rgba(12,19,34,.8); }
+    .glossary-table td:first-child { font-weight:700; color:var(--text); white-space:nowrap; }
+    .glossary-table td:last-child { color:var(--muted); }
+
     ol, ul { padding-left:20px; display:flex; flex-direction:column; gap:8px; color:var(--muted); font-size:.93rem; }
     code { font-family:'JetBrains Mono',monospace; color:var(--cyan); font-size:.86em; }
     .note-box { background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.32); border-radius:12px; padding:14px 16px; color:#e2e8f0; font-size:.9rem; }
@@ -104,7 +118,105 @@
     <section class="page-head">
       <span class="tag">INTERAX MANTA · FORENSISCHE OEFENCASUS</span>
       <h1>Forensiek &amp; ketenreconstructie</h1>
-      <p class="lead">Afgesloten, geanonimiseerde eigen praktijkcasus voor compliance-reviews, docenten en studenten. Alle adressen en transacties openen bij de verkenner van hun eigen netwerk (<a href="https://bscscan.com" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">bscscan.com</a>).</p>
+      <p class="lead">Afgesloten, geanonimiseerde eigen praktijkcasus, Academy-uitleg en woordenlijst voor compliance-reviews, docenten en studenten. Alle adressen en transacties openen bij de verkenner van hun eigen netwerk (<a href="https://bscscan.com" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">bscscan.com</a>).</p>
+    </section>
+
+    <section class="card" id="academy">
+      <span class="tag">ACADEMY · UITLEG VAN DE APP</span>
+      <h2>Hoe werkt Interax Manta? (4 stappen)</h2>
+      <p style="color:var(--muted)">In de <strong style="color:var(--text)">Academy</strong> loop je de app één keer helemaal door op een oefencasus. Dit is overal gemarkeerd als oefening, komt niet in je zakenlijst, kost geen tokens en levert geen deelbare link op.</p>
+      <div class="steps-list">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div>
+            <h3>Scannen</h3>
+            <p>Plak een transactiecode of een wallet-adres en start de analyse. Zo zie je direct hoe het scanscherm werkt.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div>
+            <h3>Het dossier lezen</h3>
+            <p>Bekijk risico, bevindingen, de verzegeling en de sanctiecontrole: het overzicht dat een bank, compliance-team of advocaat te zien krijgt.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div>
+            <h3>De geldstroom volgen</h3>
+            <p>Zie stap voor stap waar het geld heen ging en open elk adres direct bij de verkenner van het netwerk.</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <span class="step-num">4</span>
+          <div>
+            <h3>Delen</h3>
+            <p>Maak een tijdelijke zaaklink voor 7, 30 of 90 dagen, of stuur de PDF. Bij de oefencasus blijft delen uitgeschakeld.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="woordenlijst">
+      <span class="tag">BEGRIPPEN &amp; FUNCTIES</span>
+      <h2>Woordenlijst</h2>
+      <p style="color:var(--muted)">Overzicht van de belangrijkste termen binnen Interax Manta, de Academy en blockchain-onderzoek.</p>
+      <div class="glossary-wrap">
+        <table class="glossary-table">
+          <thead>
+            <tr>
+              <th>Begrip</th>
+              <th>Korte uitleg</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td translate="no">Academy</td>
+              <td>Ingebouwde oefenroute om scannen, dossiers lezen, geldstromen volgen en delen gratis te testen.</td>
+            </tr>
+            <tr>
+              <td>Oefencasus</td>
+              <td>Voorbeeldonderzoek dat als oefening is gemarkeerd, geen tokens kost, niet op de zakenlijst komt en geen deelbare link oplevert.</td>
+            </tr>
+            <tr>
+              <td>Transactiecode (<span translate="no">TXID / hash</span>)</td>
+              <td>Unieke identificatie van een specifieke transactie op een blockchain.</td>
+            </tr>
+            <tr>
+              <td>Adres (wallet-adres)</td>
+              <td>Publieke bestemming of herkomst op een netwerk die je kunt opzoeken in een verkenner.</td>
+            </tr>
+            <tr>
+              <td>Dossier</td>
+              <td>Gestructureerde samenvatting van een scan met risico, bevindingen, verzegeling en controles.</td>
+            </tr>
+            <tr>
+              <td>Verzegeling</td>
+              <td>Vastlegging van de dossierstatus/integriteit met een controleerbare <span translate="no">SHA-256</span>-hash.</td>
+            </tr>
+            <tr>
+              <td>Sanctiecontrole</td>
+              <td>Toets of betrokken adressen of entiteiten raakvlakken hebben met sanctielijsten of risicosignalen.</td>
+            </tr>
+            <tr>
+              <td>Geldstroom (flow)</td>
+              <td>De opeenvolging van in- en uitgaande verplaatsingen tussen wallets, contracts of netwerken.</td>
+            </tr>
+            <tr>
+              <td>Verkenner (explorer)</td>
+              <td>Netwerkgebonden viewer waarmee je blokken, transacties en adressen onafhankelijk controleert.</td>
+            </tr>
+            <tr>
+              <td>Zaaklink</td>
+              <td>Tijdelijke, deelbare link naar een dossier (7, 30 of 90 dagen geldig) voor overleg of review.</td>
+            </tr>
+            <tr>
+              <td>Tokens</td>
+              <td>Gebruikstegoed binnen de app voor het uitvoeren van scans en analyses buiten de oefencasus.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="card" id="oefencasus">
