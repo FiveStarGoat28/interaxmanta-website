@@ -136,7 +136,10 @@
     const item = GT_LANGUAGES.find(l => l.code === code) || GT_LANGUAGES[0];
     const flag = document.getElementById("gt-trigger-flag");
     const label = document.getElementById("gt-trigger-label");
-    if (flag) flag.src = `https://flagcdn.com/w40/${item.cc}.png`;
+    if (flag) {
+      flag.style.visibility = "";
+      flag.src = `https://flagcdn.com/w40/${item.cc}.png`;
+    }
     if (label) label.textContent = labelText || (code === "nl" ? "Talen" : item.name);
     document.querySelectorAll(".gt-option").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.code === code);
@@ -202,10 +205,26 @@
 
   function initDropdown() {
     const trigger = document.getElementById("gt-trigger");
+    const triggerFlag = document.getElementById("gt-trigger-flag");
     const menu = document.getElementById("gt-menu");
     const search = document.getElementById("gt-search");
     const list = document.getElementById("gt-list");
     if (!trigger || !menu || !list) return;
+
+    if (triggerFlag) {
+      triggerFlag.addEventListener("error", () => {
+        triggerFlag.style.visibility = "hidden";
+      });
+    }
+
+    function positionMenu() {
+      if (window.innerWidth <= 760) {
+        const rect = trigger.getBoundingClientRect();
+        menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+      } else {
+        menu.style.top = "";
+      }
+    }
 
     function renderList(filter = "") {
       const q = filter.trim().toLowerCase();
@@ -215,7 +234,7 @@
       list.innerHTML = filtered.map(l => `
         <button type="button" class="gt-option" role="option" data-code="${l.code}">
           <span class="gt-option-left">
-            <img class="gt-flag" src="https://flagcdn.com/w40/${l.cc}.png" alt="" referrerpolicy="no-referrer">
+            <img class="gt-flag" src="https://flagcdn.com/w40/${l.cc}.png" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
             <span>${l.name}</span>
           </span>
           <span class="gt-code">${l.code}</span>
@@ -226,6 +245,7 @@
         btn.addEventListener("click", () => {
           selectGoogleLanguage(btn.dataset.code);
           menu.classList.remove("open");
+          menu.style.top = "";
           trigger.setAttribute("aria-expanded", "false");
         });
       });
@@ -237,17 +257,27 @@
       e.stopPropagation();
       const open = menu.classList.toggle("open");
       trigger.setAttribute("aria-expanded", String(open));
-      if (open && search) {
-        search.value = "";
-        renderList("");
-        setTimeout(() => search.focus(), 20);
+      if (open) {
+        positionMenu();
+        if (search) {
+          search.value = "";
+          renderList("");
+          setTimeout(() => search.focus(), 20);
+        }
+      } else {
+        menu.style.top = "";
       }
     });
+
+    window.addEventListener("resize", () => {
+      if (menu.classList.contains("open")) positionMenu();
+    }, { passive: true });
 
     search?.addEventListener("input", () => renderList(search.value));
     document.addEventListener("click", (e) => {
       if (!menu.contains(e.target) && !trigger.contains(e.target)) {
         menu.classList.remove("open");
+        menu.style.top = "";
         trigger.setAttribute("aria-expanded", "false");
       }
     });
