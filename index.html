@@ -25,10 +25,10 @@
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1rem; letter-spacing:.09em; overflow:hidden; flex-shrink:0; white-space:nowrap; }
     .brand img { width:42px; height:25px; border-radius:6px; object-fit:cover; border:1px solid rgba(34,211,238,.45); display:block; }
 
-    .nav-links { display:flex; gap:4px; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; width:100%; padding-bottom:2px; align-items:center; font-size:.82rem; color:var(--muted); }
+    .nav-links { display:flex; gap:5px; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; width:100%; padding:2px 18px 4px 2px; align-items:center; font-size:.82rem; color:var(--muted); -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent 100%); mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent 100%); }
     .nav-links::-webkit-scrollbar { display:none; }
-    @media (min-width:1100px) { .nav-links { width:auto; overflow:visible; padding-bottom:0; gap:3px; } }
-    .nav-links a { padding:6px 8px; border-radius:8px; white-space:nowrap; flex-shrink:0; }
+    @media (min-width:1100px) { .nav-links { width:auto; overflow:visible; padding:0; gap:3px; -webkit-mask-image:none; mask-image:none; } }
+    .nav-links a { padding:6px 9px; border-radius:8px; white-space:nowrap; flex-shrink:0; }
     .nav-links a:hover { color:var(--cyan); background:rgba(255,255,255,.04); }
     .nav-links a[aria-current="page"] { color:var(--cyan); background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); }
 
@@ -257,6 +257,31 @@
         ? `https://interax-gle-os.emergent.host/scanner?q=${encodeURIComponent(q)}&net=${encodeURIComponent(net)}`
         : "https://interax-gle-os.emergent.host/scanner";
       window.open(url, "_blank", "noopener");
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const trigger = document.getElementById("gt-trigger");
+      const menu = document.getElementById("gt-menu");
+      if (!trigger || !menu) return;
+
+      function positionMenu() {
+        if (window.innerWidth <= 760) {
+          const rect = trigger.getBoundingClientRect();
+          menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+        } else {
+          menu.style.top = "";
+        }
+      }
+
+      trigger.addEventListener("click", () => {
+        requestAnimationFrame(() => {
+          if (menu.classList.contains("open")) positionMenu();
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (menu.classList.contains("open")) positionMenu();
+      }, { passive: true });
     });
   </script>
 </body>
