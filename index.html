@@ -12,28 +12,38 @@
     :root { --bg:#060a12; --card:#0c1322; --border:#1e293b; --text:#f8fafc; --muted:#b8c4d4; --cyan:#22d3ee; --purple:#a855f7; }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     html { scroll-behavior:smooth; overflow-x:clip; }
-    body { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; overflow-x:clip; width:100%; min-height:100vh; display:flex; flex-direction:column; }
+    body { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; overflow-x:clip; width:100%; min-height:100vh; display:flex; flex-direction:column; top:0 !important; position:static !important; }
     main { flex:1; } a { color:inherit; text-decoration:none; } img { max-width:100%; height:auto; }
     .wrap { max-width:1080px; width:100%; margin:0 auto; padding:0 20px; }
-    header .wrap { max-width:1280px; }
+    header .wrap { max-width:1380px; }
     @media (min-width:640px) { .wrap { padding:0 24px; } }
     :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px; }
 
-    header { border-bottom:1px solid var(--border); padding:12px 0; background:rgba(6,10,18,.96); backdrop-filter:blur(12px); position:sticky; top:0; z-index:50; }
-    .nav { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    @media (min-width:1024px) { .nav { flex-wrap:nowrap; } }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; letter-spacing:.1em; overflow:hidden; flex-shrink:0; white-space:nowrap; }
-    .brand img { width:44px; height:26px; border-radius:6px; object-fit:cover; border:1px solid rgba(34,211,238,.45); display:block; }
-    .nav-links { display:flex; gap:4px; flex-wrap:wrap; align-items:center; font-size:.86rem; color:var(--muted); }
-    @media (min-width:1024px) { .nav-links { flex-wrap:nowrap; } }
-    .nav-links a { padding:6px 9px; border-radius:8px; white-space:nowrap; }
+    header { border-bottom:1px solid var(--border); padding:10px 0; background:rgba(6,10,18,.96); backdrop-filter:blur(12px); position:sticky; top:0; z-index:50; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    @media (min-width:1100px) { .nav { flex-wrap:nowrap; } }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1rem; letter-spacing:.09em; overflow:hidden; flex-shrink:0; white-space:nowrap; }
+    .brand img { width:42px; height:25px; border-radius:6px; object-fit:cover; border:1px solid rgba(34,211,238,.45); display:block; }
+    .nav-links { display:flex; gap:3px; flex-wrap:wrap; align-items:center; font-size:.82rem; color:var(--muted); }
+    @media (min-width:1100px) { .nav-links { flex-wrap:nowrap; } }
+    .nav-links a { padding:6px 8px; border-radius:8px; white-space:nowrap; }
     .nav-links a:hover { color:var(--cyan); background:rgba(255,255,255,.04); }
     .nav-links a[aria-current="page"] { color:var(--cyan); background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.35); }
-    .nav-cta { display:flex; gap:8px; flex-wrap:nowrap; flex-shrink:0; }
+    .nav-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex-shrink:0; }
+    .nav-cta { display:flex; gap:6px; flex-wrap:nowrap; flex-shrink:0; }
     .btn { padding:10px 16px; min-height:42px; border-radius:10px; font-size:.88rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; border:none; white-space:nowrap; cursor:pointer; }
     .btn-p { background:linear-gradient(90deg,var(--cyan),#818cf8); color:#040914; }
     .btn-s { background:rgba(255,255,255,.06); border:1px solid var(--border); color:var(--text); }
-    .btn-mini { padding:7px 11px; min-height:0; font-size:.78rem; border-radius:8px; }
+    .btn-mini { padding:6px 10px; min-height:0; font-size:.75rem; border-radius:8px; }
+
+    .lang-switcher { display:inline-flex; align-items:center; gap:2px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); padding:2px; border-radius:999px; }
+    .lang-btn { display:inline-flex; align-items:center; gap:4px; background:transparent; border:none; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; padding:4px 6px; border-radius:999px; cursor:pointer; }
+    .lang-btn.active { background:rgba(34,211,238,.2); color:var(--cyan); }
+    .flag-icon { width:14px; height:9.5px; border-radius:2px; flex-shrink:0; display:block; }
+    .goog-te-banner-frame, iframe.skiptranslate, .goog-te-gadget-icon { display:none !important; }
+    .gt-wrap { display:inline-flex; align-items:center; }
+    #google_translate_element .goog-te-gadget { font-size:0 !important; color:transparent !important; }
+    #google_translate_element select.goog-te-combo { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:4px 6px; font-family:'JetBrains Mono',monospace; font-size:10.5px; cursor:pointer; max-width:96px; }
 
     .hero { padding:26px 0 24px; display:grid; gap:18px; justify-items:center; text-align:center; }
     .hero > :not(.hero-banner) { width:100%; max-width:820px; }
@@ -81,16 +91,26 @@
     <div class="wrap nav">
       <a href="#top" class="brand" translate="no"><img src="image_6501bed1.jpg" alt="Interax Manta banner">INTERAX MANTA</a>
       <nav class="nav-links" aria-label="Hoofdnavigatie">
-        <a href="#scanner">Scanner</a>
-        <a href="#functies">Functies</a>
-        <a href="verhaal.html">Het verhaal</a>
-        <a href="forensiek.html">Forensiek</a>
-        <a href="#privacy">Privacy &amp; Voorwaarden</a>
-        <a href="https://valuttaci.com/prijzen.html" target="_blank" rel="noopener">Pakketten</a>
+        <a href="#scanner" data-i18n="nav_scanner">Scanner</a>
+        <a href="#functies" data-i18n="nav_features">Functies</a>
+        <a href="verhaal.html" data-i18n="nav_story">Het verhaal</a>
+        <a href="forensiek.html" data-i18n="nav_forensics">Forensiek</a>
+        <a href="#privacy" data-i18n="nav_privacy">Privacy &amp; Voorwaarden</a>
+        <a href="https://valuttaci.com/prijzen.html" target="_blank" rel="noopener" data-i18n="nav_packages">Pakketten</a>
       </nav>
-      <div class="nav-cta">
-        <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p btn-mini">Open Web App</a>
-        <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s btn-mini" translate="no">Google Play</a>
+      <div class="nav-right">
+        <div class="nav-cta">
+          <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-p btn-mini" data-i18n="cta_webapp">Open Web App</a>
+          <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-s btn-mini" translate="no">Google Play</a>
+        </div>
+        <div class="lang-switcher" role="group" aria-label="Taalkeuze" translate="no">
+          <button type="button" class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')"><svg class="flag-icon" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/></svg><span>NL</span></button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')"><svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V30 M0,15 H60" stroke="#FFF" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></button>
+          <button type="button" class="lang-btn" data-lang="sr" onclick="setLanguage('sr')"><svg class="flag-icon" viewBox="0 0 900 600" aria-hidden="true"><rect width="900" height="600" fill="#377E3F"/><rect y="120" width="900" height="360" fill="#FFFFFF"/><rect y="180" width="900" height="240" fill="#B40A2D"/><polygon points="450,192 478,278 568,278 495,331 523,417 450,364 377,417 405,331 332,278 422,278" fill="#ECC81D"/></svg><span>SR</span></button>
+        </div>
+        <div class="gt-wrap" translate="no">
+          <div id="google_translate_element"></div>
+        </div>
       </div>
     </div>
   </header>
@@ -98,53 +118,53 @@
   <main id="top" class="wrap">
     <section class="hero">
       <img src="image_6501bed1.jpg" alt="Interax Manta — Institutional-Grade Multi-Chain Blockchain Forensics" class="hero-banner">
-      <span class="tag">VALUTTACI · INTERAX MANTA</span>
-      <h1>Multi-chain blockchain forensics &amp; verifieerbare dossiers.</h1>
-      <p>Volg wallets en transacties over Bitcoin, Sui, Solana, Tron en EVM-netwerken zonder accountplicht. Exporteer overzichtelijke samenvattingen met SHA-256 verzegeling en QR-verificatie.</p>
+      <span class="tag" translate="no">VALUTTACI · INTERAX MANTA</span>
+      <h1 data-i18n="hero_title">Multi-chain blockchain forensics &amp; verifieerbare dossiers.</h1>
+      <p data-i18n="hero_sub">Volg wallets en transacties over Bitcoin, Sui, Solana, Tron en EVM-netwerken zonder accountplicht. Exporteer overzichtelijke samenvattingen met SHA-256 verzegeling en QR-verificatie.</p>
       <div class="hero-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-p" translate="no">Download op Google Play</a>
-        <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-s">Start in Web App</a>
-        <a href="https://valuttaci.com/prijzen.html" target="_blank" rel="noopener" class="btn btn-s">White-label &amp; Pakketten</a>
+        <a href="https://play.google.com/store/apps/details?id=com.emergent.interaxgleos.nnvfq1" target="_blank" rel="noopener" class="btn btn-p" data-i18n="cta_play">Download op Google Play</a>
+        <a href="https://interax-gle-os.emergent.host/scanner" target="_blank" rel="noopener" class="btn btn-s" data-i18n="cta_start_web">Start in Web App</a>
+        <a href="https://valuttaci.com/prijzen.html" target="_blank" rel="noopener" class="btn btn-s" data-i18n="cta_whitelabel">White-label &amp; Pakketten</a>
       </div>
     </section>
 
     <section id="scanner" class="checker" aria-label="Interax Manta snelle wallet- en netwerkcheck">
-      <span class="tag">INTERAX MANTA · SNELLE WALLET- &amp; NETWERKCHECK</span>
+      <span class="tag" data-i18n="scan_tag">INTERAX MANTA · SNELLE WALLET- &amp; NETWERKCHECK</span>
       <form id="ix-form" class="checker-row">
         <input id="ix-input" type="text" placeholder="Plak wallet-adres of transactie-ID" autocomplete="off" spellcheck="false">
         <select id="ix-net" aria-label="Netwerk">
-          <option value="auto">Automatische opsporing</option>
+          <option value="auto" data-i18n="net_auto">Automatische opsporing</option>
           <option value="evm">EVM (Ethereum / Base / Arbitrum / Polygon)</option>
           <option value="sui">Sui</option>
           <option value="solana">Solana</option>
           <option value="tron">Tron</option>
           <option value="btc">Bitcoin</option>
         </select>
-        <button type="submit" id="ix-go" class="btn btn-p">Start analyse</button>
+        <button type="submit" id="ix-go" class="btn btn-p" data-i18n="scan_btn">Start analyse</button>
       </form>
     </section>
 
     <section id="functies" class="grid-3" aria-label="Belangrijkste functies">
       <article class="card">
-        <span class="tag">01 · KETENS</span>
-        <h2>Automatische netwerkherkenning</h2>
-        <p>Herken direct het netwerk op basis van adres- of transactieformaat en volg routes met instelbare diepte.</p>
+        <span class="tag" data-i18n="f1_tag">01 · KETENS</span>
+        <h2 data-i18n="f1_title">Automatische netwerkherkenning</h2>
+        <p data-i18n="f1_desc">Herken direct het netwerk op basis van adres- of transactieformaat en volg routes met instelbare diepte.</p>
       </article>
       <article class="card">
-        <span class="tag">02 · INTEGRITEIT</span>
-        <h2>SHA-256 &amp; QR-verificatie</h2>
-        <p>Leg exports vast met een controleerbare hash en koppel gerelateerde wallet- en transactiedossiers.</p>
+        <span class="tag" data-i18n="f2_tag">02 · INTEGRITEIT</span>
+        <h2 data-i18n="f2_title">SHA-256 &amp; QR-verificatie</h2>
+        <p data-i18n="f2_desc">Leg exports vast met een controleerbare hash en koppel gerelateerde wallet- en transactiedossiers.</p>
       </article>
       <article class="card">
-        <span class="tag">03 · LOKAAL</span>
-        <h2>Privacy-first workflow</h2>
-        <p>Geen verplichte accountregistratie of centrale dossieropslag; rapportages blijven onder beheer van de gebruiker.</p>
+        <span class="tag" data-i18n="f3_tag">03 · LOKAAL</span>
+        <h2 data-i18n="f3_title">Privacy-first workflow</h2>
+        <p data-i18n="f3_desc">Geen verplichte accountregistratie of centrale dossieropslag; rapportages blijven onder beheer van de gebruiker.</p>
       </article>
     </section>
 
     <section id="privacy" class="info-box">
-      <h2>Privacy &amp; Voorwaarden</h2>
-      <p>Interax Manta is een productlijn van Valuttaci. Scans en exports zijn gebaseerd op publieke blockchaindata en dienen uitsluitend ter informatie en analyse — niet als officieel juridisch document of financieel advies.</p>
+      <h2 data-i18n="priv_title">Privacy &amp; Voorwaarden</h2>
+      <p data-i18n="priv_desc">Interax Manta is een productlijn van Valuttaci. Scans en exports zijn gebaseerd op publieke blockchaindata en dienen uitsluitend ter informatie en analyse — niet als officieel juridisch document of financieel advies.</p>
     </section>
   </main>
 
@@ -152,40 +172,165 @@
     <div class="wrap">
       <div class="fgrid">
         <div class="fcol">
-          <h3>Pagina's</h3>
+          <h3 data-i18n="foot_pages">Pagina's</h3>
           <div class="flinks">
-            <a href="verhaal.html">Het verhaal</a>
-            <a href="forensiek.html">Forensiek</a>
+            <a href="verhaal.html" data-i18n="nav_story">Het verhaal</a>
+            <a href="forensiek.html" data-i18n="nav_forensics">Forensiek</a>
             <a href="https://valuttaci.com/index.html" target="_blank" rel="noopener">Valuttaci Home</a>
             <a href="https://valuttaci.com/features.html" target="_blank" rel="noopener">Features</a>
             <a href="https://valuttaci.com/roadmap.html" target="_blank" rel="noopener">Roadmap</a>
-            <a href="https://valuttaci.com/prijzen.html" target="_blank" rel="noopener">Prijzen &amp; White-label</a>
+            <a href="https://valuttaci.com/prijzen.html" target="_blank" rel="noopener" data-i18n="nav_packages">Pakketten</a>
             <a href="https://valuttaci.com/contact.html" target="_blank" rel="noopener">Contact</a>
           </div>
         </div>
         <div class="fcol">
-          <h3>Valuttaci</h3>
+          <h3 translate="no">Valuttaci</h3>
           <p>Handelsnamen: Valuttaci · Interax Manta</p>
           <p>George Hendrik Breitnerstraat 86, 7312 MP Apeldoorn, The Netherlands</p>
           <p>KvK: 42268838 · SBI 62100 — Ontwerpen van computerprogramma’s, web- en mobiele applicaties &amp; analyse-tools</p>
           <p>Zakelijk: <a href="mailto:info@valuttaci.com">info@valuttaci.com</a> · Support: <a href="mailto:support@interaxmanta.com">support@interaxmanta.com</a></p>
         </div>
         <div class="fcol">
-          <h3>Juridisch</h3>
+          <h3 data-i18n="foot_legal">Juridisch</h3>
           <div class="flinks">
-            <a href="#privacy">Privacy &amp; Voorwaarden</a>
+            <a href="#privacy" data-i18n="nav_privacy">Privacy &amp; Voorwaarden</a>
             <a href="privacy.html">Privacyverklaring</a>
             <a href="voorwaarden.html">Voorwaarden &amp; Disclaimer</a>
             <a href="https://valuttaci.com/juridisch.html#disclaimer" target="_blank" rel="noopener">Disclaimer &amp; AFM/MiCAR</a>
           </div>
         </div>
       </div>
-      <div class="risk-banner" role="note"><strong>AFM / MiCAR Risicowaarschuwing:</strong> Valuttaci en Interax Manta bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata — geen financieel advies, beleggingsadvies of vergunningplichtige cryptodienst.</div>
+      <div class="risk-banner" role="note" data-i18n="foot_risk"><strong>AFM / MiCAR Risicowaarschuwing:</strong> Valuttaci en Interax Manta bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata — geen financieel advies, beleggingsadvies of vergunningplichtige cryptodienst.</div>
       <div class="copy"><span>© 2026–2027 Valuttaci · KvK 42268838. Alle rechten voorbehouden.</span><span>Interax Manta · Multi-Chain Forensics</span></div>
     </div>
   </footer>
 
   <script>
+    const I18N = {
+      nl: {
+        nav_scanner: "Scanner",
+        nav_features: "Functies",
+        nav_story: "Het verhaal",
+        nav_forensics: "Forensiek",
+        nav_privacy: "Privacy & Voorwaarden",
+        nav_packages: "Pakketten",
+        cta_webapp: "Open Web App",
+        hero_title: "Multi-chain blockchain forensics & verifieerbare dossiers.",
+        hero_sub: "Volg wallets en transacties over Bitcoin, Sui, Solana, Tron en EVM-netwerken zonder accountplicht. Exporteer overzichtelijke samenvattingen met SHA-256 verzegeling en QR-verificatie.",
+        cta_play: "Download op Google Play",
+        cta_start_web: "Start in Web App",
+        cta_whitelabel: "White-label & Pakketten",
+        scan_tag: "INTERAX MANTA · SNELLE WALLET- & NETWERKCHECK",
+        scan_placeholder: "Plak wallet-adres of transactie-ID",
+        net_auto: "Automatische opsporing",
+        scan_btn: "Start analyse",
+        f1_tag: "01 · KETENS",
+        f1_title: "Automatische netwerkherkenning",
+        f1_desc: "Herken direct het netwerk op basis van adres- of transactieformaat en volg routes met instelbare diepte.",
+        f2_tag: "02 · INTEGRITEIT",
+        f2_title: "SHA-256 & QR-verificatie",
+        f2_desc: "Leg exports vast met een controleerbare hash en koppel gerelateerde wallet- en transactiedossiers.",
+        f3_tag: "03 · LOKAAL",
+        f3_title: "Privacy-first workflow",
+        f3_desc: "Geen verplichte accountregistratie of centrale dossieropslag; rapportages blijven onder beheer van de gebruiker.",
+        priv_title: "Privacy & Voorwaarden",
+        priv_desc: "Interax Manta is een productlijn van Valuttaci. Scans en exports zijn gebaseerd op publieke blockchaindata en dienen uitsluitend ter informatie en analyse — niet als officieel juridisch document of financieel advies.",
+        foot_pages: "Pagina's",
+        foot_legal: "Juridisch",
+        foot_risk: "<strong>AFM / MiCAR Risicowaarschuwing:</strong> Valuttaci en Interax Manta bieden uitsluitend informatieve en analytische softwarefuncties op basis van publieke blockchaindata — geen financieel advies, beleggingsadvies of vergunningplichtige cryptodienst."
+      },
+      en: {
+        nav_scanner: "Scanner",
+        nav_features: "Features",
+        nav_story: "The story",
+        nav_forensics: "Forensics",
+        nav_privacy: "Privacy & Terms",
+        nav_packages: "Packages",
+        cta_webapp: "Open Web App",
+        hero_title: "Multi-chain blockchain forensics & verifiable dossiers.",
+        hero_sub: "Trace wallets and transactions across Bitcoin, Sui, Solana, Tron, and EVM networks with no account required. Export structured summaries with SHA-256 sealing and QR verification.",
+        cta_play: "Get it on Google Play",
+        cta_start_web: "Launch Web App",
+        cta_whitelabel: "White-label & Pricing",
+        scan_tag: "INTERAX MANTA · QUICK WALLET & NETWORK CHECK",
+        scan_placeholder: "Paste wallet address or transaction ID",
+        net_auto: "Auto-detect network",
+        scan_btn: "Start analysis",
+        f1_tag: "01 · CHAINS",
+        f1_title: "Automatic network detection",
+        f1_desc: "Instantly identify the network from address or transaction format and trace routes with adjustable depth.",
+        f2_tag: "02 · INTEGRITY",
+        f2_title: "SHA-256 & QR verification",
+        f2_desc: "Lock exports with a verifiable hash and link related wallet and transaction dossiers.",
+        f3_tag: "03 · LOCAL",
+        f3_title: "Privacy-first workflow",
+        f3_desc: "No mandatory account registration or central dossier storage; reports stay under user control.",
+        priv_title: "Privacy & Terms",
+        priv_desc: "Interax Manta is a product line of Valuttaci. Scans and exports rely on public blockchain data and are for informational and analytical purposes only — not an official legal document or financial advice.",
+        foot_pages: "Pages",
+        foot_legal: "Legal",
+        foot_risk: "<strong>AFM / MiCAR Risk Warning:</strong> Valuttaci and Interax Manta provide informational and analytical software functions based on public blockchain data only — no financial advice, investment advice, or licensed crypto service."
+      },
+      sr: {
+        nav_scanner: "Scanner",
+        nav_features: "Functies",
+        nav_story: "A tori",
+        nav_forensics: "Forensiek",
+        nav_privacy: "Privacy & Voorwaarden",
+        nav_packages: "Pakketten",
+        cta_webapp: "Open Web App",
+        hero_title: "Multi-chain blockchain forensics & verifieerbare dossiers.",
+        hero_sub: "Folu wallets nanga transacties tapu Bitcoin, Sui, Solana, Tron nanga EVM-netwerken sondro accountplicht. Export krin samenvattingen nanga SHA-256 verzegeling nanga QR-verificatie.",
+        cta_play: "Download tapu Google Play",
+        cta_start_web: "Start ini Web App",
+        cta_whitelabel: "White-label & Pakketten",
+        scan_tag: "INTERAX MANTA · KRIKI WALLET- & NETWERKCHECK",
+        scan_placeholder: "Plak wallet-adres of transactie-ID",
+        net_auto: "Automatisch luku netwerk",
+        scan_btn: "Start analyse",
+        f1_tag: "01 · KETENS",
+        f1_title: "Automatische netwerkherkenning",
+        f1_desc: "Sabie esi sortu netwerk a adres of transactie de tapu nanga folu a pasi nanga instelbare diepte.",
+        f2_tag: "02 · INTEGRITEIT",
+        f2_title: "SHA-256 & QR-verificatie",
+        f2_desc: "Sroto exports nanga wan controleerbare hash nanga koppel gerelateerde wallet- nanga transactiedossiers.",
+        f3_tag: "03 · LOKAAL",
+        f3_title: "Privacy-first workflow",
+        f3_desc: "No verplicht account of centrale opslag; rapportages e tan ondro yu eigi beheer.",
+        priv_title: "Privacy & Voorwaarden",
+        priv_desc: "Interax Manta na wan productlijn fu Valuttaci. Scans nanga exports e gebroiki publieke blockchaindata fu informatie nanga analyse wawan — no officieel juridisch document of financieel advies.",
+        foot_pages: "Pagina's",
+        foot_legal: "Juridisch",
+        foot_risk: "<strong>AFM / MiCAR Risicowaarschuwing:</strong> Valuttaci nanga Interax Manta e gi wawan informatieve nanga analytische softwarefuncties tapu publieke blockchaindata — no financieel advies of vergunningplichtige cryptodienst."
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = I18N[lang] || I18N.nl;
+      document.documentElement.lang = lang;
+      localStorage.setItem("interax_lang", lang);
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (!dict[key]) return;
+        if (key === "foot_risk") el.innerHTML = dict[key];
+        else el.textContent = dict[key];
+      });
+      const input = document.getElementById("ix-input");
+      if (input && dict.scan_placeholder) input.placeholder = dict.scan_placeholder;
+    }
+
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({ pageLanguage: "nl", layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, "google_translate_element");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem("interax_lang") || "nl";
+      setLanguage(saved);
+    });
+
     document.getElementById("ix-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const q = document.getElementById("ix-input")?.value.trim() || "";
@@ -196,5 +341,6 @@
       window.open(url, "_blank", "noopener");
     });
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
